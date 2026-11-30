@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GHOUSE — Guest House Sultan Sulaiman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap">
+<style>
+:root{--ink:#0f1a33;--paper:#f6f0e4;--paper2:#fffdf8;--red:#e0492e;--mint:#9fd8c4;--pink:#ffb7c5;--gold:#d9a441;--mu:#6d6a78;--r:26px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Shippori Mincho",serif;letter-spacing:.02em;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
+section{padding:clamp(70px,9vw,120px) 0}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);font-weight:700;display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--red)}
+h2{font-size:clamp(34px,5vw,60px);font-weight:800;margin-bottom:20px}
+.lead{color:var(--mu);font-size:clamp(16px,1.5vw,18px);max-width:640px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;cursor:pointer;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:.3s;font-family:inherit}
+.btn:hover{background:var(--red);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #0f1a3344}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.wa{background:#2f8f5b}.btn.wa:hover{background:#226d45}
+.btn:disabled{opacity:.5;pointer-events:none}
+
+/* INTRO */
+#intro{position:fixed;inset:0;background:var(--ink);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .word{display:flex;perspective:1000px}
+#intro .ch{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(56px,14vw,180px);color:var(--paper);display:inline-block;opacity:0;transform:translateY(40px) rotateY(-70deg);filter:blur(10px);animation:chIn .9s cubic-bezier(.2,.9,.3,1.2) forwards}
+#intro .ch:nth-child(even){color:var(--pink)}
+#intro .ch:nth-child(3){color:var(--mint)}
+#intro .ch:nth-child(6){color:var(--gold)}
+@keyframes chIn{60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+#intro .sub{margin-top:24px;color:#f6f0e488;letter-spacing:.4em;font-size:12px;opacity:0;animation:fi 1s 2.6s forwards}
+@keyframes fi{to{opacity:1}}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:.4s}
+header.solid{background:#f6f0e4ee;backdrop-filter:blur(14px);padding:12px 0;box-shadow:0 1px 0 #0f1a3314}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.22em;display:flex;gap:10px;align-items:center;text-decoration:none}
+.stamp{width:28px;height:28px;background:var(--red);border-radius:7px;transform:rotate(-8deg);position:relative}
+.stamp::after{content:"";position:absolute;inset:6px;border:2px solid var(--paper);border-radius:3px}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:.3s}
+.menu a:hover{background:#0f1a3311}
+.menu .cta{background:var(--ink);color:var(--paper)}
+.menu .cta:hover{background:var(--red)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,104px);font-weight:800;line-height:1.02;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1 .ul{background:linear-gradient(transparent 62%,var(--mint) 62%)}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.orbit{position:relative;height:clamp(340px,44vw,500px)}
+.orbit .card{position:absolute;width:62%;aspect-ratio:3/4;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -28px var(--ink);animation:float 7s ease-in-out infinite}
+.orbit .c1{left:0;top:6%;background:var(--ink);color:var(--paper);transform:rotate(-6deg)}
+.orbit .c2{right:0;top:0;background:var(--mint);transform:rotate(5deg);animation-delay:-2s}
+.orbit .c3{left:22%;bottom:0;background:var(--pink);transform:rotate(-2deg);animation-delay:-4s;z-index:2}
+@keyframes float{50%{translate:0 -14px}}
+.orbit small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.orbit b{font-family:"Shippori Mincho",serif;font-size:clamp(24px,2.8vw,38px);line-height:1.1}
+.orbit span{font-size:14px;opacity:.85}
+.ticker{position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Shippori Mincho",serif;font-size:18px;letter-spacing:.08em}
+.ticker div{display:inline-block;animation:tick 30s linear infinite}
+.ticker span{margin:0 26px;color:var(--mint)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about{background:var(--paper2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{border-radius:22px;padding:26px;background:var(--paper);transition:.4s}
+.stat:hover{transform:translateY(-6px);background:var(--ink);color:var(--paper)}
+.stat b{font-family:"Shippori Mincho",serif;font-size:48px;font-weight:800;color:var(--red);display:block;line-height:1}
+.stat:hover b{color:var(--mint)}
+.stat span{font-size:14px;color:var(--mu)}
+.stat:hover span{color:#f6f0e4bb}
+.loc{margin-top:24px;padding:22px 24px;border-radius:22px;background:var(--ink);color:var(--paper)}
+.loc p{color:#f6f0e4aa;font-size:15px;margin:6px 0 14px}
+
+/* KAMAR */
+.tipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.room{border-radius:var(--r);padding:34px 30px;min-height:360px;display:flex;flex-direction:column;background:var(--paper2);border:1px solid #0f1a3314;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.room:hover{box-shadow:0 40px 70px -34px var(--ink)}
+.room .num{font-family:"Shippori Mincho",serif;font-size:120px;font-weight:800;position:absolute;right:14px;top:6px;opacity:.06;line-height:1}
+.room .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:12px}
+.room h3{font-size:28px;margin-bottom:10px}
+.room p{color:var(--mu);font-size:15px;margin-bottom:18px}
+.room ul{list-style:none;margin-bottom:auto}
+.room li{font-size:14.5px;padding:6px 0;border-bottom:1px dashed #0f1a3322}
+.room .price{margin-top:22px;font-family:"Shippori Mincho",serif;font-size:32px;font-weight:800}
+.room .price small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--mu);font-weight:400}
+.room.dark{background:var(--ink);color:var(--paper)}
+.room.dark p,.room.dark li{color:#f6f0e4bb}
+.room.dark .tag{color:var(--mint)}
+.room.pink{background:linear-gradient(160deg,var(--pink),#ffe3ea)}
+.extra{margin-top:26px;padding:22px 26px;border-radius:20px;border:1px dashed #0f1a3344;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+
+/* AULA */
+.aula{background:var(--ink);color:var(--paper);overflow:hidden}
+.aula h2{color:var(--paper)}
+.aula .kicker{color:var(--mint)}.aula .kicker::before{background:var(--mint)}
+.aula .lead{color:#f6f0e4aa}
+.aula-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.tiers{display:grid;gap:12px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 24px;border-radius:20px;border:1px solid #f6f0e422;transition:.4s}
+.tier:hover{background:var(--paper);color:var(--ink);transform:translateX(12px)}
+.tier b{font-family:"Shippori Mincho",serif;font-size:18px}
+.tier span{color:var(--gold);font-weight:700;white-space:nowrap}
+.tier:hover span{color:var(--red)}
+.tier.free span{color:var(--mint)}
+
+/* CO-WORKING */
+.cowork{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.cw{border-radius:22px;padding:28px;background:var(--paper2);border:1px solid #0f1a3314;transition:.4s}
+.cw:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 26px 40px -26px var(--ink)}
+.cw b{font-family:"Shippori Mincho",serif;font-size:26px;color:var(--red);display:block;margin-bottom:8px}
+.cw h3{font-size:21px;margin-bottom:6px}
+.cw p{color:var(--mu);font-size:14.5px}
+
+/* LANGKAH */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
+.step{counter-increment:s;position:relative;padding:28px 26px;border-radius:22px;background:var(--ink);color:var(--paper);overflow:hidden;transition:.4s}
+.step::before{content:counter(s,decimal-leading-zero);font-family:"Shippori Mincho",serif;font-size:72px;font-weight:800;color:#f6f0e414;position:absolute;right:14px;top:-6px}
+.step:hover{transform:translateY(-6px)}
+.step h3{font-size:20px;margin-bottom:8px;position:relative}
+.step p{color:#f6f0e4aa;font-size:14.5px;position:relative}
+
+/* RESERVASI */
+.book{background:var(--paper2);border-top:1px solid #0f1a3314}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4vw,60px);align-items:start}
+.panel{background:var(--paper);border-radius:32px;padding:clamp(22px,3.4vw,40px);box-shadow:0 40px 70px -40px var(--ink);border:1px solid #0f1a3314}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#0f1a3310;border-radius:999px;padding:5px;margin-bottom:24px}
+.seg button{border:0;background:transparent;padding:13px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.35s}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--paper2);border:1.5px solid #0f1a3318;border-radius:16px;padding:14px 16px;color:var(--ink);font-family:inherit;font-size:15px;transition:.25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 5px #e0492e1f}
+textarea{min-height:88px;resize:vertical}
+.quote{margin-top:22px;padding:22px 24px;border-radius:22px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.quote .amt{font-family:"Shippori Mincho",serif;font-size:32px;font-weight:800;color:var(--mint)}
+.quote small{color:#f6f0e4aa;font-size:13px;display:block}
+.avail{font-size:14px;margin-top:12px;color:var(--mu)}
+.avail b{color:var(--ink)}
+.err{color:var(--red);font-size:14px;margin-top:12px;min-height:20px}
+.done{display:none;text-align:center;padding:20px 6px}
+.done.show{display:block;animation:pop .6s cubic-bezier(.2,1.3,.3,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.done .code{font-family:"Shippori Mincho",serif;font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--red);letter-spacing:.08em;margin:14px 0}
+.done p{color:var(--mu);margin-bottom:18px}
+.loading{font-size:14px;color:var(--mu)}
+.offline{background:#fbe6e0;color:#8a2b1e;border-radius:18px;padding:16px 20px;margin-top:20px;font-size:14.5px;display:none}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:70px 0 40px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.fcols p,.fcols a{color:#f6f0e4aa;font-size:14.5px;text-decoration:none;display:block;margin-bottom:8px}
+.fcols a:hover{color:var(--mint)}
+.fcols h4{font-family:"Shippori Mincho",serif;font-size:17px;margin-bottom:12px}
+footer .big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(70px,20vw,250px);line-height:.8;color:#f6f0e40d;text-align:center;margin-top:50px;white-space:nowrap}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:999px;z-index:300;font-size:14.5px;box-shadow:0 20px 40px -14px var(--ink);max-width:92vw;text-align:center}
+
+@media(max-width:960px){
+  .hero-grid,.about-grid,.aula-grid,.book-grid{grid-template-columns:1fr}
+  .tipe-grid,.cowork,.steps{grid-template-columns:1fr}
+  .menu a:not(.cta){display:none}
+  .fcols{grid-template-columns:1fr}
+}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="intro"><div class="word" id="word"></div><div class="sub">GUEST HOUSE SULTAN SULAIMAN</div></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="stamp"></span><span id="brandName">GHOUSE</span></a>
+    <nav class="menu">
+      <a href="#tentang">Tentang</a><a href="#kamar">Kamar</a><a href="#aula">Aula</a><a href="#layanan">Cara Reservasi</a><a href="#reservasi" class="cta">Reservasi</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="kicker" id="heroKicker">Martapura · Kabupaten Banjar</p>
+      <h1>Menginap yang <span class="ul">berpadu</span> dengan <em>pusat</em> kegiatan daerah.</h1>
+      <p class="lead" id="heroLead">Memuat informasi…</p>
+      <div class="actions"><a href="#reservasi" class="btn">Mulai Reservasi →</a><a href="#kamar" class="btn ghost">Lihat Kamar</a></div>
+    </div>
+    <div class="orbit reveal" aria-hidden="true" id="orbit"></div>
+  </div>
+  <div class="ticker"><div id="tick"></div></div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="kicker">Tentang kami</p>
+      <h2>Bukan sekadar tempat menginap.</h2>
+      <p class="lead" id="aboutText"></p>
+      <div class="loc">
+        <b style="font-family:'Shippori Mincho',serif;font-size:18px">📍 Alamat</b>
+        <p id="alamat"></p>
+        <a class="btn ghost" id="mapsLink" target="_blank" rel="noopener" href="#" style="padding:11px 20px;font-size:14px;color:var(--paper);border-color:#f6f0e455">Buka di Google Maps ↗</a>
+      </div>
+    </div>
+    <div class="reveal"><div class="stats" id="stats"></div></div>
+  </div>
+</section>
+
+<!-- KAMAR -->
+<section id="kamar">
+  <div class="wrap">
+    <p class="kicker reveal">Penginapan</p>
+    <h2 class="reveal">Pilih kamar<br>sesuai rencana Anda.</h2>
+    <div class="tipe-grid" id="rooms"></div>
+    <div class="extra reveal" id="extraBox"></div>
+  </div>
+</section>
+
+<!-- AULA -->
+<section class="aula" id="aula">
+  <div class="wrap aula-grid">
+    <div class="reveal">
+      <p class="kicker">Aula Berlian</p>
+      <h2>Ruang untuk setiap momen penting.</h2>
+      <p class="lead" id="aulaLead"></p>
+    </div>
+    <div class="tiers reveal" id="tiers"></div>
+  </div>
+</section>
+
+<!-- CO-WORKING -->
+<section style="padding-top:clamp(60px,8vw,100px)">
+  <div class="wrap">
+    <p class="kicker reveal">Layanan lainnya</p>
+    <h2 class="reveal">Kerja dengan ritme yang lebih tenang.</h2>
+    <div class="cowork" id="cowork"></div>
+  </div>
+</section>
+
+<!-- LANGKAH -->
+<section id="layanan" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Cara reservasi</p>
+    <h2 class="reveal">Enam langkah, tanpa ribet.</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Pilih aula atau kamar</h3><p>Tentukan layanan yang Anda butuhkan.</p></div>
+      <div class="step reveal"><h3>Cek ketersediaan</h3><p>Pilih tanggal, sistem menampilkan kamar yang kosong.</p></div>
+      <div class="step reveal"><h3>Isi formulir</h3><p>Lengkapi data pemesan dan kebutuhan kegiatan.</p></div>
+      <div class="step reveal"><h3>Unggah surat permohonan</h3><p>Untuk instansi, lampirkan surat resmi saat konfirmasi.</p></div>
+      <div class="step reveal"><h3>Terima kode pengajuan</h3><p>Simpan kode sebagai bukti pengajuan.</p></div>
+      <div class="step reveal"><h3>Pantau persetujuan</h3><p>Petugas mengonfirmasi melalui WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVASI -->
+<section class="book" id="reservasi">
+  <div class="wrap book-grid">
+    <div class="reveal">
+      <p class="kicker">Reservasi</p>
+      <h2>Ajukan dalam satu menit.</h2>
+      <p class="lead">Estimasi biaya dihitung otomatis dari tarif terbaru. Pengajuan tercatat langsung untuk ditindaklanjuti petugas.</p>
+      <div class="offline" id="offline">Data layanan belum terhubung. Silakan hubungi kami langsung melalui WhatsApp.</div>
+    </div>
+    <div class="panel reveal">
+      <div class="seg"><button type="button" class="on" data-mode="kamar">Kamar</button><button type="button" data-mode="aula">Aula Berlian</button></div>
+      <form id="form" novalidate>
+        <div class="fgrid" id="fields"></div>
+        <div class="avail" id="avail"></div>
+        <div class="quote"><div><small>Estimasi biaya</small><div class="amt" id="amt">Rp0</div></div><div id="breakdown" style="font-size:13.5px;color:#f6f0e4aa;text-align:right"></div></div>
+        <div class="fgrid" style="margin-top:16px">
+          <div class="full"><label class="f">Nama pemesan</label><input name="nama" required placeholder="Nama lengkap" autocomplete="name"></div>
+          <div><label class="f">No. WhatsApp</label><input name="hp" inputmode="tel" required placeholder="08xxxxxxxxxx"></div>
+          <div><label class="f">Instansi (opsional)</label><input name="instansi" placeholder="Nama instansi"></div>
+          <div class="full"><label class="f">Catatan kebutuhan</label><textarea name="catatan" placeholder="Jam kegiatan, kebutuhan proyektor, dan lain-lain"></textarea></div>
+        </div>
+        <div class="err" id="err"></div>
+        <button class="btn" type="submit" id="submitBtn" style="width:100%;justify-content:center;margin-top:8px">Kirim Pengajuan →</button>
+      </form>
+      <div class="done" id="done">
+        <div style="font-size:42px">✦</div>
+        <h3 style="font-size:26px">Pengajuan diterima</h3>
+        <div class="code" id="code"></div>
+        <p>Simpan kode ini. Hubungi kami melalui WhatsApp untuk konfirmasi lebih cepat.</p>
+        <a class="btn wa" id="waBtn" target="_blank" rel="noopener" href="#">Kirim ke WhatsApp</a>
+        <div style="margin-top:14px"><button class="btn ghost" type="button" id="again" style="padding:11px 20px;font-size:14px">Buat pengajuan lain</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><div class="logo" style="color:var(--paper)"><span class="stamp"></span><span id="fBrand">GHOUSE</span></div><p id="fDesc" style="margin-top:14px;max-width:360px"></p></div>
+      <div><h4>Navigasi</h4><a href="#tentang">Tentang</a><a href="#kamar">Kamar</a><a href="#aula">Aula</a><a href="#reservasi">Reservasi</a></div>
+      <div><h4>Hubungi</h4><p id="fTel"></p><p id="fWa"></p><div id="linksBox"></div></div>
+    </div>
+    <div class="big" aria-hidden="true">GHOUSE</div>
+  </div>
+</footer>
+
+<script>
+/* ===================================================================
+   KONFIGURASI: tempel URL Web App dari Google Apps Script di sini.
+   =================================================================== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBXsNn9F6jYLM_3P_Ul_3iCRNMvPLPMtkG4DNK4xI0tB8Fj27b8ZSWmaW0gKhT9ZS6/exec';
+
+/* ===================================================================
+   UTILITAS
+   =================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + 'T00:00'); d.setDate(d.getDate() + n); return iso(d); };
+const nights = (a, b) => Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 864e5);
+const overlap = (a1, a2, b1, b2) => a1 < b2 && a2 > b1;
+const sheetsReady = () => SCRIPT_URL && !SCRIPT_URL.includes('GANTI_DENGAN');
+
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.append(t); setTimeout(() => t.remove(), 3000);
+}
+
+/* ===================================================================
+   DATA: state global diisi dari Google Sheets
+   =================================================================== */
+let DATA = { config: {}, rooms: [], aula: [], layanan: [], tautan: [], busy: [] };
+const C = k => DATA.config[k] ?? '';
+const tarif = t => Number(C('tarif_' + t)) || 0;
+
+async function loadData() {
+  if (!sheetsReady()) { $('#offline').style.display = 'block'; return false; }
+  try {
+    const res = await fetch(SCRIPT_URL + '?action=data', { redirect: 'follow' });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error);
+    DATA = json;
+    return true;
+  } catch (err) {
+    $('#offline').style.display = 'block';
+    console.error(err);
+    return false;
+  }
+}
+
+/* ===================================================================
+   RENDER: seluruh halaman dibangun dari data sheet
+   =================================================================== */
+function renderAll() {
+  const nama = C('nama') || 'GHOUSE';
+  document.title = `${nama} — ${C('namaLengkap') || 'Guest House'}`;
+  ['#brandName', '#fBrand'].forEach(s => $(s).textContent = nama);
+  $('#heroLead').textContent = C('deskripsi') || `${C('namaLengkap')}, akomodasi resmi milik ${C('instansi') || 'pemerintah daerah'} yang dikelola sebagai aset daerah.`;
+  $('#aboutText').textContent = C('tentang') || 'Selain menerima tamu pemerintah dan masyarakat umum, tempat ini menjadi lokasi rapat, pelatihan, seminar, resepsi, dan berbagai kegiatan resmi.';
+  $('#alamat').textContent = C('alamat');
+  $('#mapsLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C('namaLengkap') + ' ' + C('alamat'));
+  $('#fDesc').textContent = C('alamat');
+  $('#fTel').textContent = 'Telepon: ' + (C('telepon') || '—');
+  $('#fWa').textContent = 'WhatsApp: ' + (C('wa') ? '+' + C('wa') : '—');
+
+  // Angka kunci dihitung dari data
+  const byTipe = t => DATA.rooms.filter(r => r.tipe === t);
+  const maxCap = Math.max(0, ...DATA.rooms.map(r => +r.kapasitas || 0));
+  $('#stats').innerHTML = [
+    [DATA.rooms.length, 'Kamar tersedia'],
+    [DATA.aula.length ? DATA.aula.length + ' jenis' : '—', 'Pemakaian aula'],
+    [maxCap || '—', 'Kapasitas kamar terbesar'],
+    [DATA.layanan.length, 'Layanan tambahan']
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  $('#orbit').innerHTML = `
+    <div class="card c1"><small>Kamar</small><b>AC &amp; Non-AC</b><span>${byTipe('AC').length} AC · ${byTipe('NonAC').length} Non-AC</span></div>
+    <div class="card c2"><small>Aula</small><b>Aula Berlian</b><span>${esc(DATA.aula[0]?.catatan || 'Seminar, rapat, dan resepsi')}</span></div>
+    <div class="card c3"><small>Tamu</small><b>Hingga ${maxCap || '—'} orang</b><span>Untuk keluarga dan rombongan</span></div>`;
+
+  const items = [...DATA.rooms.map(r => r.tipe), ...DATA.layanan.map(l => l.nama)].slice(0, 9);
+  const tickHTML = (items.length ? items : ['GHOUSE']).map(t => `${esc(t)}<span>✦</span>`).join('');
+  $('#tick').innerHTML = tickHTML + tickHTML;
+
+  // Kamar: satu kartu per tipe
+  const tipeMeta = {
+    AC: { label: 'AC', title: 'Kamar Sejuk', cls: 'dark', desc: 'Pendingin udara untuk istirahat yang lebih nyaman.' },
+    NonAC: { label: 'Non-AC', title: 'Kamar Standar', cls: '', desc: 'Sirkulasi udara alami untuk masa menginap yang hemat.' },
+    VIP: { label: 'VIP', title: 'Kamar VIP', cls: 'pink', desc: 'Kamar luas untuk keluarga atau rombongan kecil.' }
+  };
+  $('#rooms').innerHTML = Object.keys(tipeMeta).filter(t => byTipe(t).length).map(t => {
+    const m = tipeMeta[t], list = byTipe(t), cap = Math.max(...list.map(r => +r.kapasitas || 0));
+    const priceHTML = t === 'VIP' ? `<div class="price" style="font-size:24px">Hubungi kami <small>untuk tarif</small></div>`
+      : `<div class="price">${rp(tarif(t))} <small>/ malam</small></div>`;
+    return `<article class="room reveal ${m.cls}"><span class="num">${list.length}</span>
+      <div class="tag">${m.label}</div><h3>${m.title}</h3><p>${m.desc}</p>
+      <ul><li>${list.length} kamar tersedia</li><li>Kapasitas hingga ${cap} orang</li><li>Kamar mandi dalam</li><li>Bed only (tanpa sarapan)</li></ul>
+      ${priceHTML}</article>`;
+  }).join('') || '<p class="lead">Daftar kamar belum tersedia.</p>';
+
+  $('#extraBox').innerHTML = `<div><b style="font-family:'Shippori Mincho',serif;font-size:20px">Extra bed</b><div style="color:var(--mu);font-size:14.5px">Tambahan tempat tidur di kamar</div></div>
+    <div style="font-family:'Shippori Mincho',serif;font-size:28px;font-weight:800">${rp(C('tarif_extraBed'))} <small style="font-family:'Zen Kaku Gothic New';font-size:14px;color:var(--mu)">/ malam</small></div>`;
+
+  $('#aulaLead').textContent = 'Seminar, workshop, pelatihan, rapat koordinasi, resepsi, dan acara pemerintahan.';
+  $('#tiers').innerHTML = DATA.aula.map(a => `<div class="tier ${a.tarif === 0 ? 'free' : ''}"><b>${esc(a.keperluan)}</b><span>${a.tarif === 0 ? 'Gratis' : rp(a.tarif) + ' / hari'}</span></div>`).join('')
+    || '<p class="lead">Tarif aula belum tersedia.</p>';
+
+  $('#cowork').innerHTML = DATA.layanan.map(l => `<div class="cw reveal"><b>${rp(l.tarif)}</b><h3>${esc(l.nama)}</h3><p>${esc(l.deskripsi || l.periode)}</p></div>`).join('');
+
+  $('#linksBox').innerHTML = DATA.tautan.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+  $('#waBtn').href = C('wa') ? `https://wa.me/${C('wa')}` : '#';
+
+  bindReveal();
+  renderFields();
+}
+
+/* ===================================================================
+   FORMULIR & KETERSEDIAAN
+   =================================================================== */
+let mode = 'kamar';
+const fieldsEl = $('#fields');
+
+function fieldsKamar() {
+  const tipeOpts = [...new Set(DATA.rooms.map(r => r.tipe))].map(t => {
+    const p = t === 'VIP' ? 'hubungi kami' : rp(tarif(t)) + '/malam';
+    return `<option value="${esc(t)}">${t === 'NonAC' ? 'Non-AC' : esc(t)} · ${p}</option>`;
+  }).join('');
+  const t0 = today();
+  return `<div class="full"><label class="f">Jenis kamar</label><select name="tipe">${tipeOpts}</select></div>
+    <div><label class="f">Jumlah tamu</label><input type="number" name="pax" min="1" max="6" value="2" required></div>
+    <div><label class="f">Extra bed</label><select name="extra"><option value="0">Tidak</option><option value="1">Ya · +${rp(tarif('extraBed') || C('tarif_extraBed'))}/malam</option></select></div>
+    <div><label class="f">Check-in</label><input type="date" name="ci" min="${t0}" value="${addDays(t0, 1)}" required></div>
+    <div><label class="f">Check-out</label><input type="date" name="co" min="${addDays(t0, 2)}" value="${addDays(t0, 2)}" required></div>`;
+}
+function fieldsAula() {
+  const t0 = today();
+  const opts = DATA.aula.map(a => `<option value="${esc(a.keperluan)}">${esc(a.keperluan)}</option>`).join('');
+  return `<div class="full"><label class="f">Keperluan</label><select name="keperluan">${opts}</select></div>
+    <div><label class="f">Tanggal mulai</label><input type="date" name="ci" min="${t0}" value="${addDays(t0, 7)}" required></div>
+    <div><label class="f">Jumlah hari</label><input type="number" name="hari" min="1" max="30" value="1" required></div>
+    <div class="full"><label class="f">Perkiraan peserta</label><input type="number" name="pax" min="1" value="100" required></div>`;
+}
+function renderFields() {
+  fieldsEl.innerHTML = mode === 'kamar' ? fieldsKamar() : fieldsAula();
+  updateQuote();
+}
+
+function freeRoomsFor(tipe, ci, co, pax) {
+  return DATA.rooms.filter(r => r.tipe === tipe && (+r.kapasitas || 0) >= pax &&
+    !DATA.busy.some(b => b.jenis === 'kamar' && b.ruangan === r.no && overlap(ci, co, b.ci, b.co)));
+}
+
+function updateQuote() {
+  const f = $('#form');
+  if (!f || !f.ci) return;
+  let total = 0, lines = '', avail = '';
+  if (mode === 'kamar') {
+    const tipe = f.tipe.value, n = nights(f.ci.value, f.co.value), pax = +f.pax.value || 1;
+    if (tipe === 'VIP') {
+      $('#amt').textContent = 'Hubungi kami'; $('#breakdown').textContent = 'Tarif VIP dikonfirmasi petugas.'; $('#avail').innerHTML = ''; return;
+    }
+    const ex = f.extra.value === '1' ? tarif('extraBed') || C('tarif_extraBed') : 0;
+    total = n > 0 ? n * (tarif(tipe) + Number(ex)) : 0;
+    lines = n > 0 ? `${n} malam × ${rp(tarif(tipe))}${ex ? '<br>+ extra bed ' + rp(ex) + '/malam' : ''}` : 'Pilih tanggal yang valid';
+    if (n > 0) {
+      const free = freeRoomsFor(tipe, f.ci.value, f.co.value, pax);
+      avail = free.length ? `Tersedia <b>${free.length} kamar</b> ${tipe === 'NonAC' ? 'Non-AC' : tipe} untuk tanggal ini.`
+        : `<span style="color:var(--red)">Kamar ${tipe} penuh pada tanggal tersebut. Coba tanggal lain.</span>`;
+    }
+  } else {
+    const a = DATA.aula.find(x => x.keperluan === f.keperluan.value);
+    const hari = Math.max(1, +f.hari.value || 1), t = a ? a.tarif : 0;
+    total = t * hari;
+    lines = t === 0 ? 'Gratis' : `${hari} hari × ${rp(t)}`;
+    const clash = DATA.busy.some(b => b.jenis === 'aula' && overlap(f.ci.value, addDays(f.ci.value, hari), b.ci, b.co));
+    avail = clash ? '<span style="color:var(--red)">Aula sudah dipesan pada sebagian tanggal tersebut.</span>' : 'Aula tersedia pada tanggal ini.';
+  }
+  $('#amt').textContent = rp(total);
+  $('#breakdown').innerHTML = lines;
+  $('#avail').innerHTML = avail;
+}
+
+fieldsEl.addEventListener('input', e => {
+  const f = $('#form');
+  if (e.target.name === 'ci' && f.co) { f.co.min = addDays(f.ci.value, 1); if (f.co.value <= f.ci.value) f.co.value = addDays(f.ci.value, 1); }
+  updateQuote();
+});
+fieldsEl.addEventListener('change', updateQuote);
+
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  renderFields(); $('#err').textContent = '';
+}));
+
+/* ===================================================================
+   KIRIM RESERVASI KE GOOGLE SHEETS
+   =================================================================== */
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  const err = $('#err');
+  const hp = (d.hp || '').replace(/[\s\-]/g, '');
+  if (!d.nama || !d.nama.trim()) { err.textContent = 'Isi nama pemesan.'; return; }
+  if (!/^(\+?62|0)8\d{7,12}$/.test(hp)) { err.textContent = 'Nomor WhatsApp belum valid (contoh: 08xxxxxxxxxx).'; return; }
+  if (!sheetsReady()) { err.textContent = 'Sistem reservasi belum terhubung. Silakan hubungi kami langsung.'; return; }
+  if (mode === 'kamar' && d.co <= d.ci) { err.textContent = 'Check-out harus setelah check-in.'; return; }
+  err.textContent = '';
+
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Mengirim…';
+  const payload = { action: 'reserve', jenis: mode, ...d, hp, extra: d.extra === '1' };
+  if (mode === 'kamar') payload.ruangan = 'auto';
+
+  try {
+    // text/plain menghindari preflight CORS pada Apps Script
+    const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
+    const out = await res.json();
+    if (!out.ok) { err.textContent = out.error || 'Pengajuan gagal, coba lagi.'; return; }
+
+    const jenis = mode === 'kamar' ? `Kamar ${d.tipe} (${out.ruangan})` : `Aula Berlian · ${d.keperluan}`;
+    const tanggal = mode === 'kamar' ? `${d.ci} s/d ${d.co}` : `${d.ci}, ${d.hari} hari`;
+    const msg = `Halo, saya sudah mengajukan reservasi.\nKode: ${out.id}\nLayanan: ${jenis}\nTanggal: ${tanggal}\nNama: ${d.nama.trim()}\nEstimasi: ${rp(out.total)}`;
+    $('#waBtn').href = C('wa') ? `https://wa.me/${C('wa')}?text=${encodeURIComponent(msg)}` : '#';
+    $('#code').textContent = out.id;
+    f.style.display = 'none'; $('#done').classList.add('show');
+    toast('Pengajuan tercatat. Kode: ' + out.id);
+  } catch (ex) {
+    err.textContent = 'Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.';
+    console.error(ex);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Kirim Pengajuan →';
+  }
+});
+
+$('#again').addEventListener('click', async () => {
+  $('#done').classList.remove('show'); $('#form').style.display = '';
+  $('#form').reset(); await loadData(); renderAll();
+});
+
+/* ===================================================================
+   TAMPILAN: intro, navigasi, animasi muncul
+   =================================================================== */
+$('#word').innerHTML = [...'GHOUSE'].map((c, i) => `<span class="ch" style="animation-delay:${0.25 + i * 0.32}s">${c}</span>`).join('');
+const intro = $('#intro');
+const endIntro = () => intro.classList.add('gone');
+intro.addEventListener('click', endIntro);
+setTimeout(endIntro, 4300);
+
+const hdr = $('#hdr');
+window.addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 40), { passive: true });
+
+let io;
+function bindReveal() {
+  if (!io) io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+}
+
+/* ===================================================================
+   START
+   =================================================================== */
+(async () => {
+  await loadData();
+  renderAll();
+})();
+</script>
+</body>
+</html>
