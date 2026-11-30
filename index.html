@@ -236,10 +236,6 @@ footer .big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(
       <p class="kicker">Tentang kami</p>
       <h2>Bukan sekadar tempat menginap.</h2>
       <p class="lead" id="aboutText"></p>
-      <div class="loc">
-        <b style="font-family:'Shippori Mincho',serif;font-size:18px">📍 Alamat</b>
-        <p id="alamat"></p>
-        <a class="btn ghost" id="mapsLink" target="_blank" rel="noopener" href="#" style="padding:11px 20px;font-size:14px;color:var(--paper);border-color:#f6f0e455">Buka di Google Maps ↗</a>
       </div>
     </div>
     <div class="reveal"><div class="stats" id="stats"></div></div>
@@ -417,7 +413,6 @@ function renderAll() {
   $('#heroLead').textContent = C('deskripsi') || `${C('namaLengkap')}, akomodasi resmi milik ${C('instansi') || 'pemerintah daerah'} yang dikelola sebagai aset daerah.`;
   $('#aboutText').textContent = C('tentang') || 'Selain menerima tamu pemerintah dan masyarakat umum, tempat ini menjadi lokasi rapat, pelatihan, seminar, resepsi, dan berbagai kegiatan resmi.';
   $('#alamat').textContent = C('alamat');
-  $('#mapsLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C('namaLengkap') + ' ' + C('alamat'));
   $('#fDesc').textContent = C('alamat');
   $('#fTel').textContent = 'Telepon: ' + (C('telepon') || '—');
   $('#fWa').textContent = 'WhatsApp: ' + (C('wa') ? '+' + C('wa') : '—');
