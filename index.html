@@ -221,7 +221,7 @@ footer .big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(
     <div class="reveal">
       <p class="kicker" id="heroKicker">Martapura · Kabupaten Banjar</p>
       <h1>Menginap yang <span class="ul">berpadu</span> dengan <em>pusat</em> kegiatan daerah.</h1>
-      <p class="lead" id="heroLead">Memuat informasi…</p>
+      <p class="lead" id="heroLead"></p>
       <div class="actions"><a href="#reservasi" class="btn">Mulai Reservasi →</a><a href="#kamar" class="btn ghost">Lihat Kamar</a></div>
     </div>
     <div class="orbit reveal" aria-hidden="true" id="orbit"></div>
@@ -236,6 +236,9 @@ footer .big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(
       <p class="kicker">Tentang kami</p>
       <h2>Bukan sekadar tempat menginap.</h2>
       <p class="lead" id="aboutText"></p>
+      <div class="loc" id="locationBox" style="display:none">
+        <p id="alamat"></p>
+      </div>
       </div>
     </div>
     <div class="reveal"><div class="stats" id="stats"></div></div>
@@ -389,7 +392,7 @@ const C = k => DATA.config[k] ?? '';
 const tarif = t => Number(C('tarif_' + t)) || 0;
 
 async function loadData() {
-  if (!sheetsReady()) { $('#offline').style.display = 'block'; return false; }
+  if (!sheetsReady()) { return false; }
   try {
     const res = await fetch(SCRIPT_URL + '?action=data', { redirect: 'follow' });
     const json = await res.json();
@@ -397,7 +400,7 @@ async function loadData() {
     DATA = json;
     return true;
   } catch (err) {
-    $('#offline').style.display = 'block';
+    // no-op
     console.error(err);
     return false;
   }
@@ -412,8 +415,12 @@ function renderAll() {
   ['#brandName', '#fBrand'].forEach(s => $(s).textContent = nama);
   $('#heroLead').textContent = C('deskripsi') || `${C('namaLengkap')}, akomodasi resmi milik ${C('instansi') || 'pemerintah daerah'} yang dikelola sebagai aset daerah.`;
   $('#aboutText').textContent = C('tentang') || 'Selain menerima tamu pemerintah dan masyarakat umum, tempat ini menjadi lokasi rapat, pelatihan, seminar, resepsi, dan berbagai kegiatan resmi.';
-  $('#alamat').textContent = C('alamat');
-  $('#fDesc').textContent = C('alamat');
+  const alamat = C('alamat');
+  const alamatEl = $('#alamat');
+  const locBox = $('#locationBox');
+  if (alamatEl) alamatEl.textContent = alamat || '';
+  if (locBox) locBox.style.display = alamat ? 'block' : 'none';
+  $('#fDesc').textContent = alamat || C('namaLengkap') || '';
   $('#fTel').textContent = 'Telepon: ' + (C('telepon') || '—');
   $('#fWa').textContent = 'WhatsApp: ' + (C('wa') ? '+' + C('wa') : '—');
 
